@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --paper: #eceef4;
+  --sheet: #f8f8fb;
+  --ink: #14152b;
+  --muted: #55586f;
+  --seam: #d83a45;
+  --muslin: #cbcfe0;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-sheet: var(--sheet);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-seam: var(--seam);
+  --color-muslin: var(--muslin);
+  --font-sans: var(--font-geist-sans);
+  --font-display: var(--font-bricolage);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* Cutting-mat grid behind the pattern piece */
+.mat {
+  background-color: var(--sheet);
+  background-image:
+    linear-gradient(var(--muslin) 1px, transparent 1px),
+    linear-gradient(90deg, var(--muslin) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* The one animated moment: the pattern outline is drawn once on load */
+.piece-outline {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 2.4s ease-out 0.2s forwards;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .piece-outline {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--seam);
+  outline-offset: 3px;
+}
